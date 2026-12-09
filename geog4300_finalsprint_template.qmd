@@ -139,10 +139,20 @@ species_spatial <- st_as_sf(species_spatial)
 australia_spatial <- left_join(environment_australia, mapping, by = "SA4_NAME21")
 australia_spatial <- st_as_sf(australia_spatial)
 
-tmap_mode("plot")
-
-tm_shape(species_spatial) +
+eastern_quoll_map <- tm_shape(species_spatial) +
   tm_polygons(
-    fill = "Eastern Quoll", fill.scale = "jenks")
+    fill = "Eastern Quoll", style = "jenks")
+
+ndvi_map <- tm_shape(australia_spatial) +
+  tm_polygons(
+    fill = "ndvi_mean", style = "jenks")
+
+building_map <- tm_shape(australia_spatial) +
+  tm_polygons(
+    fill = "builtup_pct", style = "jenks")
+
+tmap_arrange(eastern_quoll_map, ndvi_map, building_map,
+             ncol = 3)
 
 ```
+When mapping the locations of the Eastern Quoll and vegetation, a noticebale pattern 
