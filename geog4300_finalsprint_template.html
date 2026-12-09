@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Geog4/6300: Final Research Sprint</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="geog4300_finalsprint_template_files/libs/clipboard/clipboard.min.js"></script>
+<script src="geog4300_finalsprint_template_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="geog4300_finalsprint_template_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="geog4300_finalsprint_template_files/libs/quarto-html/popper.min.js"></script>
+<script src="geog4300_finalsprint_template_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="geog4300_finalsprint_template_files/libs/quarto-html/anchor.min.js"></script>
+<link href="geog4300_finalsprint_template_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="geog4300_finalsprint_template_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="geog4300_finalsprint_template_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="geog4300_finalsprint_template_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="geog4300_finalsprint_template_files/libs/bootstrap/bootstrap-138a6193a3bd40baf1e627da441a4734.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#exploring-the-geography-of-australias-carnivorous-marsupials" id="toc-exploring-the-geography-of-australias-carnivorous-marsupials" class="nav-link active" data-scroll-target="#exploring-the-geography-of-australias-carnivorous-marsupials"><span class="header-section-number">1</span> Exploring the Geography of Australia’s Carnivorous Marsupials</a>
+  <ul class="collapse">
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction"><span class="header-section-number">1.1</span> Introduction</a></li>
+  </ul></li>
+  <li><a href="#analytical-datasets" id="toc-analytical-datasets" class="nav-link" data-scroll-target="#analytical-datasets"><span class="header-section-number">2</span> Analytical datasets</a>
+  <ul class="collapse">
+  <li><a href="#inaturalist-observations-of-carnivorous-marsupials" id="toc-inaturalist-observations-of-carnivorous-marsupials" class="nav-link" data-scroll-target="#inaturalist-observations-of-carnivorous-marsupials"><span class="header-section-number">2.1</span> 1. iNaturalist observations of carnivorous marsupials</a></li>
+  <li><a href="#environmental-characteristics-of-australian-regions" id="toc-environmental-characteristics-of-australian-regions" class="nav-link" data-scroll-target="#environmental-characteristics-of-australian-regions"><span class="header-section-number">2.2</span> 2. Environmental characteristics of Australian regions</a></li>
+  <li><a href="#mapping-the-data" id="toc-mapping-the-data" class="nav-link" data-scroll-target="#mapping-the-data"><span class="header-section-number">2.3</span> Mapping the data</a></li>
+  </ul></li>
+  <li><a href="#developing-a-research-question" id="toc-developing-a-research-question" class="nav-link" data-scroll-target="#developing-a-research-question"><span class="header-section-number">3</span> Developing a research question</a>
+  <ul class="collapse">
+  <li><a href="#statistical-approaches" id="toc-statistical-approaches" class="nav-link" data-scroll-target="#statistical-approaches"><span class="header-section-number">3.1</span> Statistical approaches</a></li>
+  </ul></li>
+  <li><a href="#exploratory-mapping" id="toc-exploratory-mapping" class="nav-link" data-scroll-target="#exploratory-mapping"><span class="header-section-number">4</span> Exploratory mapping</a></li>
+  <li><a href="#your-assignment" id="toc-your-assignment" class="nav-link" data-scroll-target="#your-assignment"><span class="header-section-number">5</span> Your assignment</a>
+  <ul class="collapse">
+  <li><a href="#your-work-goes-below" id="toc-your-work-goes-below" class="nav-link" data-scroll-target="#your-work-goes-below"><span class="header-section-number">5.1</span> Your work goes below!</a></li>
+  </ul></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Geog4/6300: Final Research Sprint</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="exploring-the-geography-of-australias-carnivorous-marsupials" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Exploring the Geography of Australia’s Carnivorous Marsupials</h1>
+<section id="introduction" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">1.1</span> Introduction</h2>
+<p>Where do Australia’s carnivorous marsupials live, and what environmental characteristics are associated with their geographic distributions? Australia has a diverse range of small carnivorous marsupials, including antechinuses, dunnarts, quolls, phascogales, numbats, and the Tasmanian devil. Understanding their geographic distributions can provide insight into the ecological factors associated with biodiversity and species occurrence.</p>
+<p>In this exercise, you will combine two datasets to investigate the geographic distribution of carnivorous marsupials and its relationship to environmental characteristics across Australia. You will use exploratory mapping and statistical analysis to develop and investigate your own research question.</p>
+<p>We have only a short time for this exercise, so get done what you can. It’s a way to assess how far you’ve come and to sharpen your analytical abilities.</p>
+</section>
+</section>
+<section id="analytical-datasets" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Analytical datasets</h1>
+<p>You will work with two primary datasets, located in the data folder.</p>
+<section id="inaturalist-observations-of-carnivorous-marsupials" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="inaturalist-observations-of-carnivorous-marsupials"><span class="header-section-number">2.1</span> 1. iNaturalist observations of carnivorous marsupials</h2>
+<p>The first dataset (<code>species_counts_inat.csv</code>) contains observations of carnivorous marsupials collected through <a href="https://www.inaturalist.org/">iNaturalist</a>, a citizen-science platform where users document observations of plants, animals, and other organisms.</p>
+<p>The original observations have been aggregated to the Australian Statistical Geography Standard (ASGS) Statistical Area Level 4 (SA4). Each row represents one SA4 region, and the columns describe the number and distribution of observations of different marsupial species.</p>
+<p>Some important variables include:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>SA4_CODE21</code></td>
+<td style="text-align: left;">SA4 geographic identifier</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>SA4_NAME21</code></td>
+<td style="text-align: left;">SA4 region name</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>STE_NAME21</code></td>
+<td style="text-align: left;">Australian state or territory</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>total</code></td>
+<td style="text-align: left;">Total number of observations</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Species columns</td>
+<td style="text-align: left;">Relative frequency of observations for individual species</td>
+</tr>
+</tbody>
+</table>
+<p>The species columns represent the percentage of observations within each SA4 attributed to a particular species or category. For example, a value of 20 for Agile Antechinus means that approximately 20% of the observations in that region were identified as Agile Antechinus.</p>
+<p><strong>An important consideration:</strong> These data represent citizen-science observations, not systematic wildlife surveys. The number of observations in a region may reflect the presence of a species, but it also reflects human population density, accessibility, and the level of iNaturalist participation. You should be careful not to interpret observation counts as direct measures of animal abundance.</p>
+</section>
+<section id="environmental-characteristics-of-australian-regions" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="environmental-characteristics-of-australian-regions"><span class="header-section-number">2.2</span> 2. Environmental characteristics of Australian regions</h2>
+<p>The second dataset (<code>Australia_SA4_Environmental_Data_2001_2024.csv</code>) contains environmental characteristics extracted from satellite imagery and other remotely sensed data using Google Earth Engine. These variables have also been aggregated to SA4 regions and cover the 2001-2024 time period.</p>
+<p>The dataset includes several characteristics of regional environments:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>temp_mean_c</code></td>
+<td style="text-align: left;">Mean annual temperature (°C)</td>
+<td style="text-align: left;"><a href="https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_MONTHLY_AGGR">ERA5-Land Monthly Aggregated</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>precip_annual_mm</code></td>
+<td style="text-align: left;">Annual precipitation (mm)</td>
+<td style="text-align: left;"><a href="https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_MONTHLY_AGGR">ERA5-Land Monthly Aggregated</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>ndvi_mean</code></td>
+<td style="text-align: left;">Mean Normalized Difference Vegetation Index (NDVI)</td>
+<td style="text-align: left;"><a href="https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MOD13Q1">MODIS Terra Vegetation Indices (MOD13Q1)</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>elevation_mean_m</code></td>
+<td style="text-align: left;">Mean elevation (meters)</td>
+<td style="text-align: left;"><a href="https://developers.google.com/earth-engine/datasets/catalog/USGS_SRTMGL1_003">SRTM Digital Elevation Data (30m)</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>burned_pct</code></td>
+<td style="text-align: left;">Percentage of land burned during the year</td>
+<td style="text-align: left;"><a href="https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MCD64A1">MODIS Burned Area (MCD64A1)</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>builtup_pct</code></td>
+<td style="text-align: left;">Percentage of land classified as built-up</td>
+<td style="text-align: left;"><a href="https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MCD12Q1">MODIS Land Cover Type (MCD12Q1)</a></td>
+</tr>
+</tbody>
+</table>
+<p>These variables provide different ways of characterizing regional environments. For example, NDVI provides an indication of vegetation greenness, precipitation describes water availability, and built-up land provides a measure of urban development.</p>
+</section>
+<section id="mapping-the-data" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="mapping-the-data"><span class="header-section-number">2.3</span> Mapping the data</h2>
+<p>For mapping purposes, the <code>australia_level4_boundaries.gpkg</code> file has boundaries that match up to both datasets above.</p>
+</section>
+</section>
+<section id="developing-a-research-question" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Developing a research question</h1>
+<p>Your first task is to develop a research question that can be investigated using these datasets.</p>
+<p>A good research question should:</p>
+<ol type="1">
+<li>Address a meaningful geographic or ecological pattern.</li>
+<li>Be answerable using exploratory mapping and statistical analysis.</li>
+</ol>
+<p>You are encouraged to develop your own question rather than simply follow a prescribed analysis. Think about what environmental characteristics might be associated with the distribution of different species, and whether those relationships might vary across Australia.</p>
+<p>You can also choose to look at data in only <em>ONE PORTION</em> of this study area. For example, just one or two states (see STE_NAME21 in the iNaturalist data). Since Australia has large deserts, this may be more productive and interesting.</p>
+<section id="statistical-approaches" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="statistical-approaches"><span class="header-section-number">3.1</span> Statistical approaches</h2>
+<p>Your research question should incorporate at least one of the following statistical approaches, in addition to exploratory mapping.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Potential application</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>T-test</strong></td>
+<td style="text-align: left;">Compare the mean environmental characteristics of two groups of regions, such as regions with or without observations of a particular species.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Chi-square test</strong></td>
+<td style="text-align: left;">Investigate whether categorical variables, such as state and species presence, are associated.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Correlation</strong></td>
+<td style="text-align: left;">Examine relationships between two quantitative variables, such as NDVI and observed species richness.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Regression</strong></td>
+<td style="text-align: left;">Investigate how one or more environmental variables are associated with an outcome such as species richness or the relative frequency of a particular species.</td>
+</tr>
+</tbody>
+</table>
+<p>You do not need to use all four methods. Choose the approach (or approaches) that best addresses your research question.</p>
+</section>
+</section>
+<section id="exploratory-mapping" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Exploratory mapping</h1>
+<p>Mapping should be an important part of your investigation. Before conducting statistical tests, explore the geographic distribution of your variables.</p>
+<p>Consider creating one or more maps that show:</p>
+<ul>
+<li>The total number of iNaturalist observations in each SA4.</li>
+<li>The geographic distribution of observations for a particular species.</li>
+<li>Regional differences in environmental characteristics.</li>
+<li>The relationship between species observations and environmental conditions.</li>
+</ul>
+<p>Think about whether the geographic patterns you see suggest relationships worth investigating statistically.</p>
+</section>
+<section id="your-assignment" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Your assignment</h1>
+<p>Develop and investigate a research question about the geographic distribution of Australia’s carnivorous marsupials.</p>
+<p>Your final analysis should include:</p>
+<ol type="1">
+<li><strong>Research question:</strong> Clearly state the question you want to investigate and explain why it is interesting.</li>
+<li><strong>Exploratory mapping:</strong> Create at least one map that describes a geographic pattern relevant to your question.</li>
+<li><strong>Statistical analysis:</strong> Use at least one t-test, chi-square test, correlation, or regression analysis to investigate your question.</li>
+<li><strong>Interpretation:</strong> Explain what your results suggest about the geographic distribution of carnivorous marsupials and their relationship to environmental characteristics.</li>
+<li><strong>Limitations:</strong> Discuss at least one limitation of the datasets or your analytical approach.</li>
+</ol>
+<p>Your goal is not simply to find a statistically significant relationship. Rather, you should use geographic data, maps, and statistical analysis to develop an evidence-based argument about the environmental characteristics associated with the distribution of Australia’s carnivorous marsupials.</p>
+<section id="your-work-goes-below" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="your-work-goes-below"><span class="header-section-number">5.1</span> Your work goes below!</h2>
+<p>For my research question, I will be analyzing which species are able to better withstand habitat destruction by using the variables builtup_pct and ndvi_mean from the Australia_SA4_Environmental_Data_2001_2024.csv dataset in addition to the total number of sightings for each species from the species_counts_inat.csv dataset. I find this interesting because the built environment and nature are not independent from each other. Any form of alteration of the environment has a great affect on a species’ survival rate.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Linking to GEOS 3.13.0, GDAL 3.8.5, PROJ 9.5.1; sf_use_s2() is TRUE</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     </code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tmap)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(car)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Loading required package: carData
+
+Attaching package: 'car'
+
+The following object is masked from 'package:dplyr':
+
+    recode
+
+The following object is masked from 'package:purrr':
+
+    some</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>species <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/species_count_inat.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 69 Columns: 21
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr  (2): SA4_NAME21, STE_NAME21
+dbl (19): SA4_CODE21, total, Agile Antechinus, Antechinuses, Brown Antechinu...
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>environment_australia <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/Australia_SA4_Environmental_Data_2001_2024.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 88 Columns: 8
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr (1): SA4_NAME21
+dbl (7): SA4_CODE21, temp_mean_c, precip_annual_mm, ndvi_mean, elevation_mea...
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>mapping <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"data/australia_level4_boundaries.gpkg"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_transform</span>(<span class="dv">7844</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Reading layer `sa4_2021_aust_shp_gda2020__sa4_2021_aust_gda2020shp' from data source `/Users/alinahashmi/Documents/GitHub/geog4300_finalsprint/data/australia_level4_boundaries.gpkg' 
+  using driver `GPKG'
+Simple feature collection with 108 features and 12 fields (with 19 geometries empty)
+Geometry type: MULTIPOLYGON
+Dimension:     XY
+Bounding box:  xmin: 96.81695 ymin: -43.7405 xmax: 167.998 ymax: -9.142163
+Geodetic CRS:  GDA2020</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>species_spatial <span class="ot">&lt;-</span> <span class="fu">left_join</span>(species, mapping, <span class="at">by =</span> <span class="st">"SA4_NAME21"</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>species_spatial <span class="ot">&lt;-</span> <span class="fu">st_as_sf</span>(species_spatial)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>australia_spatial <span class="ot">&lt;-</span> <span class="fu">left_join</span>(environment_australia, mapping, <span class="at">by =</span> <span class="st">"SA4_NAME21"</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>australia_spatial <span class="ot">&lt;-</span> <span class="fu">st_as_sf</span>(australia_spatial)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>eastern_quoll_map <span class="ot">&lt;-</span> <span class="fu">tm_shape</span>(species_spatial) <span class="sc">+</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Eastern Quoll"</span>, <span class="at">style =</span> <span class="st">"jenks"</span>, <span class="at">col_alpha =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+── tmap v3 code detected ───────────────────────────────────────────────────────
+[v3-&gt;v4] `tm_polygons()`: instead of `style = "jenks"`, use fill.scale =
+`tm_scale_intervals()`.
+ℹ Migrate the argument(s) 'style' to 'tm_scale_intervals(&lt;HERE&gt;)'</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>ndvi_map <span class="ot">&lt;-</span> <span class="fu">tm_shape</span>(australia_spatial) <span class="sc">+</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"ndvi_mean"</span>, <span class="at">style =</span> <span class="st">"jenks"</span>, <span class="at">col_alpha =</span> <span class="dv">0</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>building_map <span class="ot">&lt;-</span> <span class="fu">tm_shape</span>(australia_spatial) <span class="sc">+</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"builtup_pct"</span>, <span class="at">style =</span> <span class="st">"jenks"</span>, <span class="at">col_alpha =</span> <span class="dv">0</span>)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="fu">tmap_arrange</span>(eastern_quoll_map, ndvi_map)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="geog4300_finalsprint_template_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>When mapping the locations of the Eastern Quoll and vegetation, there is a correlation between the two where the presence of the Eastern Quoll is primarily located in Tasmania where there is a high amount of vegetation.</p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
