@@ -141,18 +141,17 @@ australia_spatial <- st_as_sf(australia_spatial)
 
 eastern_quoll_map <- tm_shape(species_spatial) +
   tm_polygons(
-    fill = "Eastern Quoll", style = "jenks")
+    fill = "Eastern Quoll", style = "jenks", col_alpha = 0)
 
 ndvi_map <- tm_shape(australia_spatial) +
   tm_polygons(
-    fill = "ndvi_mean", style = "jenks")
+    fill = "ndvi_mean", style = "jenks", col_alpha = 0)
 
 building_map <- tm_shape(australia_spatial) +
   tm_polygons(
-    fill = "builtup_pct", style = "jenks")
+    fill = "builtup_pct", style = "jenks", col_alpha = 0)
 
-tmap_arrange(eastern_quoll_map, ndvi_map, building_map,
-             ncol = 3)
+tmap_arrange(eastern_quoll_map, ndvi_map)
 
 ```
-When mapping the locations of the Eastern Quoll and vegetation, a noticebale pattern 
+When mapping the locations of the Eastern Quoll and vegetation, there is a correlation between the two where the presence of the Eastern Quoll is primarily located in Tasmania where there is a high amount of vegetation. 
