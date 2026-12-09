@@ -116,3 +116,33 @@ Your goal is not simply to find a statistically significant relationship. Rather
 
 ## Your work goes below!
 
+For my research question, I will be analyzing which species are able to better withstand habitat destruction by using the variables builtup_pct and ndvi_mean from the Australia_SA4_Environmental_Data_2001_2024.csv dataset in addition to the total number of sightings for each species from the species_counts_inat.csv dataset. I find this interesting because the built environment and nature are not independent from each other. Any form of alteration of the environment has a great affect on a species' survival rate. 
+
+```{r}
+library(sf)
+library(tidyverse)
+library(tmap)
+library(car)
+library(dplyr)
+```
+
+```{r}
+species <- read_csv("data/species_count_inat.csv")
+environment_australia <- read_csv("data/Australia_SA4_Environmental_Data_2001_2024.csv")
+
+mapping <- st_read("data/australia_level4_boundaries.gpkg") %>%
+  st_transform(7844)
+
+species_spatial <- left_join(species, mapping, by = "SA4_NAME21")
+species_spatial <- st_as_sf(species_spatial)
+
+australia_spatial <- left_join(environment_australia, mapping, by = "SA4_NAME21")
+australia_spatial <- st_as_sf(australia_spatial)
+
+tmap_mode("plot")
+
+tm_shape(species_spatial) +
+  tm_polygons(
+    fill = "Eastern Quoll", fill.scale = "jenks")
+
+```
